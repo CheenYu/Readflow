@@ -141,6 +141,7 @@ Readflow/
 │   │   └── styles.css      # 移动端界面与响应式样式
 │   └── README.md           # Demo 运行说明
 ├── .gitignore
+├── LICENSE                 # MIT 开源许可证
 └── README.md
 ```
 
@@ -176,6 +177,10 @@ Readflow/
 - 数据仅保存在单个浏览器中，不支持跨设备同步；
 - 不提供账号体系、云端书架、社交或内容推荐；
 - 本项目是产品交互原型，不替代医疗或专业阅读辅助服务。
+
+## 许可证
+
+本项目采用 [MIT License](LICENSE)。
 
 ## 快速体验建议
 
