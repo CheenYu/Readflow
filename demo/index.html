@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <meta name="description" content="行间 ReadFlow：帮助注意力容易中断的学生与知识工作者阅读中文长文。" />
+    <meta name="theme-color" content="#173c39" />
+    <title>行间 ReadFlow</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <aside class="desktop-brand" aria-hidden="true">
+      <span class="brand-mark"><i></i><i></i><i></i></span>
+      <div><strong>行间</strong><small>READFLOW</small></div>
+      <p>注意力友好型长文阅读器</p>
+    </aside>
+
+    <main class="phone" id="app">
+      <section class="view active" data-view="library">
+        <header class="app-bar library-bar">
+          <a class="app-brand" href="#" data-action="library" aria-label="返回阅读列表">
+            <span class="mini-mark"><i></i><i></i><i></i></span>
+            <span><strong>行间</strong><small>ReadFlow</small></span>
+          </a>
+          <div class="header-actions">
+            <button class="import-button" type="button" data-action="open-import"><span>＋</span> 导入 TXT</button>
+            <button class="icon-button" type="button" data-action="open-about" aria-label="关于行间">i</button>
+          </div>
+        </header>
+
+        <div class="scroll-content library-content">
+          <div class="title-row">
+            <div><p class="section-label">我的材料</p><h1>阅读列表</h1></div>
+          </div>
+
+          <article class="resume-card">
+            <div class="cover cover-cognition" id="resumeCover" aria-hidden="true">
+              <span class="cover-grid"></span>
+              <b id="resumeCoverTitle">认知<br />科学</b>
+              <small id="resumeCoverLabel">COURSE NOTE</small>
+            </div>
+            <div class="resume-copy">
+              <span class="content-tag" id="resumeTag">课程讲义</span>
+              <h2 id="resumeTitle">注意力的有限性</h2>
+              <p id="resumePosition">上次停在：选择并不意味着其他信息完全消失。</p>
+              <div class="progress-meta"><span id="libraryProgressText">已读 33%</span><span id="resumeTime">约 8 分钟</span></div>
+              <div class="progress-track"><span id="libraryProgressBar" style="width:33%"></span></div>
+              <button class="primary-button" id="resumeButton" type="button" data-action="open-main">继续阅读</button>
+            </div>
+          </article>
+
+          <div class="list-heading"><strong>其他材料</strong><span id="savedCount">2 篇</span></div>
+          <div id="savedList"></div>
+
+          <div class="library-note">
+            <span class="note-symbol">⌁</span>
+            <p><strong>本机保存</strong><small>阅读位置只保存在当前浏览器。</small></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="mode">
+        <header class="app-bar simple-bar">
+          <button class="back-button" type="button" data-action="library">返回</button>
+          <strong>阅读模式</strong>
+          <span class="bar-spacer"></span>
+        </header>
+
+        <div class="scroll-content mode-content">
+          <div class="article-strip">
+            <span class="strip-icon" id="modeDocIcon">认</span>
+            <span><strong id="modeDocTitle">注意力的有限性</strong><small id="modeDocSource">认知科学导论 · 第 2 节</small></span>
+          </div>
+
+          <div class="mode-heading">
+            <p class="section-label">阅读辅助</p>
+            <h1>调整阅读界面</h1>
+            <p>先选一个组合，阅读时也可以修改。</p>
+          </div>
+
+          <div class="mode-list" id="modeList">
+            <button class="mode-option active" type="button" data-mode="focus" aria-pressed="true">
+              <span class="mode-icon focus-icon"><i></i></span>
+              <span class="mode-copy"><strong>聚焦当前段</strong><small>弱化前后内容</small></span>
+              <span class="mode-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="mode-option active" type="button" data-mode="line" aria-pressed="true">
+              <span class="mode-icon line-icon"><i></i><i></i><i></i></span>
+              <span class="mode-copy"><strong>标记当前位置</strong><small>左侧色带标出当前段</small></span>
+              <span class="mode-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="mode-option" type="button" data-mode="space" aria-pressed="false">
+              <span class="mode-icon space-icon"><i></i><i></i></span>
+              <span class="mode-copy"><strong>放宽排版</strong><small>增加行距和页面留白</small></span>
+              <span class="mode-check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+
+          <div class="mode-preview" aria-label="阅读模式预览">
+            <span>预览</span>
+            <p id="modePreviewText">注意力并不是一道开关，而是一种有限资源。</p>
+          </div>
+        </div>
+
+        <footer class="bottom-action">
+          <button class="primary-button full" type="button" data-action="reader">开始阅读</button>
+        </footer>
+      </section>
+
+      <section class="view reader-view" data-view="reader">
+        <header class="app-bar reader-bar">
+          <button class="back-button" type="button" data-action="library">退出</button>
+          <div class="reader-title"><strong id="readerDocumentTitle">注意力的有限性</strong><small id="readerSection">第 2 节 · 第 2 / 6 段</small></div>
+          <button class="text-icon-button" type="button" data-action="open-settings" aria-label="显示设置">Aa</button>
+        </header>
+
+        <div class="reader-progress" aria-label="阅读进度">
+          <span id="readerProgressBar" style="width:33%"></span>
+        </div>
+
+        <article class="reader-content" id="readerContent" aria-label="正文"></article>
+
+        <footer class="reader-tools">
+          <div class="reading-position" aria-live="polite">
+            <span>当前位置</span><strong id="readingPosition">2 / 6</strong>
+          </div>
+          <button class="tool-button" id="bookmarkButton" type="button" data-action="toggle-bookmark" aria-pressed="false">
+            <span>◇</span><small>标记</small>
+          </button>
+          <button class="tool-button" id="speechButton" type="button" data-action="toggle-speech" aria-pressed="false">
+            <span>▶</span><small>朗读</small>
+          </button>
+          <button class="anchor-button" type="button" data-action="open-anchor">
+            <span class="anchor-icon">⌁</span><span>找回上下文</span>
+          </button>
+        </footer>
+      </section>
+
+      <section class="view" data-view="complete">
+        <header class="app-bar simple-bar">
+          <button class="back-button" type="button" data-action="reader">返回</button>
+          <strong>完成</strong>
+          <span class="bar-spacer"></span>
+        </header>
+        <div class="complete-content">
+          <span class="complete-mark">✓</span>
+          <h1>阅读完成</h1>
+          <p id="completeDescription">阅读位置已更新至第 6 段。</p>
+
+          <div class="complete-summary">
+            <div><small>已读正文</small><strong id="completeChunkCount">6 段</strong></div>
+            <div><small>找回上下文</small><strong id="anchorCount">0 次</strong></div>
+            <div><small>标记段落</small><strong id="bookmarkCount">0 段</strong></div>
+          </div>
+
+          <div class="takeaway-card">
+            <span>阅读小结</span>
+            <p id="completeTakeaway">有效阅读不是从不走神，而是在注意力离开后，能够知道自己停在哪里并重新进入文本。</p>
+          </div>
+        </div>
+        <footer class="bottom-action double-action">
+          <button class="secondary-button" type="button" data-action="restart-reader">再读一遍</button>
+          <button class="primary-button" type="button" data-action="library">返回列表</button>
+        </footer>
+      </section>
+
+      <div class="sheet-layer" id="anchorSheet" aria-hidden="true">
+        <button class="sheet-backdrop" type="button" data-action="close-anchor" aria-label="关闭阅读锚点"></button>
+        <section class="bottom-sheet anchor-sheet" role="dialog" aria-modal="true" aria-labelledby="anchorTitle">
+          <div class="sheet-handle"></div>
+          <div class="sheet-heading"><div><p class="section-label">阅读锚点</p><h2 id="anchorTitle">从这里回来</h2></div><button class="sheet-close" type="button" data-action="close-anchor" aria-label="关闭">×</button></div>
+          <div class="anchor-block current-anchor"><span>你停在</span><p id="anchorQuote"></p></div>
+          <div class="anchor-block"><span>刚才在讲</span><p id="anchorSummary"></p></div>
+          <div class="anchor-block"><span>接下来</span><p id="anchorNext"></p></div>
+          <div class="sheet-actions">
+            <button class="secondary-button" type="button" data-action="anchor-previous">查看上一段</button>
+            <button class="primary-button" type="button" data-action="resume-anchor">从当前段继续</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="sheet-layer" id="settingsSheet" aria-hidden="true">
+        <button class="sheet-backdrop" type="button" data-action="close-settings" aria-label="关闭显示设置"></button>
+        <section class="bottom-sheet settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+          <div class="sheet-handle"></div>
+          <div class="sheet-heading"><h2 id="settingsTitle">显示设置</h2><button class="sheet-close" type="button" data-action="close-settings" aria-label="关闭">×</button></div>
+          <div class="setting-row"><span>字号</span><div class="segment-control" data-setting="font"><button type="button" data-value="small">小</button><button class="active" type="button" data-value="medium">中</button><button type="button" data-value="large">大</button></div></div>
+          <div class="setting-row"><span>行距</span><div class="segment-control" data-setting="line"><button type="button" data-value="compact">紧凑</button><button class="active" type="button" data-value="standard">适中</button><button type="button" data-value="relaxed">宽松</button></div></div>
+          <div class="setting-row"><span>页面</span><div class="theme-control" data-setting="theme"><button class="paper-white active" type="button" data-value="white" aria-label="白色页面"></button><button class="paper-warm" type="button" data-value="warm" aria-label="暖色页面"></button><button class="paper-dark" type="button" data-value="dark" aria-label="深色页面"></button></div></div>
+        </section>
+      </div>
+
+      <div class="sheet-layer" id="importSheet" aria-hidden="true">
+        <button class="sheet-backdrop" type="button" data-action="close-import" aria-label="关闭导入窗口"></button>
+        <section class="bottom-sheet import-sheet" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+          <div class="sheet-handle"></div>
+          <div class="sheet-heading"><div><p class="section-label">添加材料</p><h2 id="importTitle">导入 TXT</h2></div><button class="sheet-close" type="button" data-action="close-import" aria-label="关闭">×</button></div>
+
+          <div class="import-empty" id="importEmpty">
+            <span class="file-mark" aria-hidden="true">TXT</span>
+            <strong>选择本地文本</strong>
+            <p>支持 UTF-8 编码，单个文件不超过 200KB。</p>
+            <label class="primary-button file-picker" for="txtFile">选择 TXT 文件</label>
+            <input class="visually-hidden" id="txtFile" type="file" accept=".txt,text/plain" />
+            <small>文件内容只在当前浏览器中处理。</small>
+          </div>
+
+          <div class="import-preview" id="importPreview" hidden>
+            <label class="field-label" for="importDocumentTitle">材料标题</label>
+            <input class="title-input" id="importDocumentTitle" type="text" maxlength="40" />
+            <div class="import-stats">
+              <div><strong id="importParagraphs">0</strong><span>阅读段落</span></div>
+              <div><strong id="importCharacters">0</strong><span>正文字符</span></div>
+              <div><strong id="importMinutes">0</strong><span>预计分钟</span></div>
+            </div>
+            <div class="text-preview"><span>正文预览</span><p id="importExcerpt"></p></div>
+            <p class="form-error" id="importError" role="alert"></p>
+            <div class="import-actions">
+              <label class="secondary-button file-picker" for="txtFile">重新选择</label>
+              <button class="primary-button" type="button" data-action="confirm-import">加入并设置阅读</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="sheet-layer" id="aboutSheet" aria-hidden="true">
+        <button class="sheet-backdrop" type="button" data-action="close-about" aria-label="关闭关于行间"></button>
+        <section class="bottom-sheet about-sheet" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+          <div class="sheet-handle"></div>
+          <div class="sheet-heading"><h2 id="aboutTitle">关于行间</h2><button class="sheet-close" type="button" data-action="close-about" aria-label="关闭">×</button></div>
+          <p>行间通过弱化前后段、标记当前位置和补全上下文，降低长文阅读被打断后的返回成本。</p>
+        </section>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+    <script src="assets/app.js"></script>
+  </body>
+</html>
