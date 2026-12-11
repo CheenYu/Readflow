@@ -1,10 +1,10 @@
 const defaultDocument = {
   id: "attention-default",
   title: "注意力的有限性",
-  source: "认知科学导论 · 第 2 节",
-  type: "课程讲义",
+  source: "阅读材料 · 6 段",
+  type: "阅读材料",
   coverTitle: "认知\n科学",
-  coverLabel: "COURSE NOTE",
+  coverLabel: "LONG READ",
   minutes: 8,
   takeaway: "有效阅读不是从不走神，而是在注意力离开后，能够知道自己停在哪里并重新进入文本。",
   imported: false,
